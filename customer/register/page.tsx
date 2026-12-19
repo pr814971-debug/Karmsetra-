@@ -40,23 +40,8 @@ export default function CustomerRegister() {
     }
 
     if (data.session) {
-      const { error: profileError } = await supabase
-        .from("profiles")
-        .insert({
-          id: data.user!.id,
-          full_name: name,
-          role: "customer",
-          phone,
-          city
-        });
-
-      if (profileError) {
-        setMessage("Account bana, lekin profile save nahi hua: " + profileError.message);
-        setLoading(false);
-        return;
-      }
-
       router.push("/customer/dashboard");
+      router.refresh();
     } else {
       setMessage("Registration successful! Email verify karke login karein.");
     }
