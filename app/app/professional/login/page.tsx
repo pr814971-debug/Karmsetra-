@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -36,7 +35,7 @@ export default function ProfessionalLogin() {
 
     if (profileError || profile?.role !== "professional") {
       await supabase.auth.signOut();
-      setMessage("Professional account nahi mila.");
+      setMessage("Ye Professional account nahi hai.");
       setLoading(false);
       return;
     }
@@ -55,7 +54,7 @@ export default function ProfessionalLogin() {
           type="email"
           placeholder="Email"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
@@ -63,7 +62,7 @@ export default function ProfessionalLogin() {
           type="password"
           placeholder="Password"
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={(e) => setPassword(e.target.value)}
         />
 
         <button disabled={loading}>
@@ -72,11 +71,7 @@ export default function ProfessionalLogin() {
       </form>
 
       <p>{message}</p>
-
-      <p>
-        New professional?{" "}
-        <a href="/professional/register">Register</a>
-      </p>
+      <a href="/professional/register">Create Professional Account</a>
     </main>
   );
 }
