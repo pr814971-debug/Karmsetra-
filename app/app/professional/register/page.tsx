@@ -8,7 +8,6 @@ export default function ProfessionalRegister() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
   const [skill, setSkill] = useState("");
   const [message, setMessage] = useState("");
@@ -25,37 +24,17 @@ export default function ProfessionalRegister() {
       options: {
         data: {
           full_name: name,
-          phone,
+          role: "professional",
           city,
-          role: "professional"
+          skill
         }
       }
     });
 
     if (error) {
       setMessage(error.message);
-      setLoading(false);
-      return;
-    }
-
-    if (data.session && data.user) {
-      const { error: profileError } = await supabase
-        .from("profiles")
-        .insert({
-          id: data.user.id,
-          full_name: name,
-          role: "professional",
-          phone,
-          city,
-          headline: skill,
-          verification_status: "unverified"
-        });
-
-      if (profileError) {
-        setMessage("Profile save error: " + profileError.message);
-      } else {
-        setMessage("Registration successful! Ab login karein.");
-      }
+    } else if (data.session) {
+      setMessage("Registration successful! Ab Professional Login karein.");
     } else {
       setMessage("Registration successful! Email verify karke login karein.");
     }
@@ -70,9 +49,8 @@ export default function ProfessionalRegister() {
       <form onSubmit={register}>
         <input required placeholder="Full Name" value={name} onChange={e=>setName(e.target.value)} />
         <input required type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} />
-        <input required type="password" minLength={8} placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} />
-        <input placeholder="Phone" value={phone} onChange={e=>setPhone(e.target.value)} />
-        <input placeholder="City" value={city} onChange={e=>setCity(e.target.value)} />
+        <input required type="password" minLength={8} placeholder="Password (8 characters)" value={password} onChange={e=>setPassword(e.target.value)} />
+        <input required placeholder="City" value={city} onChange={e=>setCity(e.target.value)} />
         <input required placeholder="Your Skill / Profession" value={skill} onChange={e=>setSkill(e.target.value)} />
 
         <button disabled={loading}>
