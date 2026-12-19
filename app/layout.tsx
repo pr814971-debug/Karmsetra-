@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import "./globals.css";
+export const metadata:Metadata={title:"KarmSetra | Every Skill Deserves an Opportunity",description:"Discover skilled professionals, view real work samples, book services and grow your digital skill identity."};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
